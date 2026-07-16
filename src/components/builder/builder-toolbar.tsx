@@ -53,10 +53,8 @@ export function BuilderToolbar() {
       <span className="font-semibold text-sm mr-4">UI Builder</span>
 
       <Dialog open={exportOpen} onOpenChange={setExportOpen}>
-        <DialogTrigger asChild>
-          <Button variant="outline" size="sm">
-            <Download className="h-4 w-4 mr-1" /> Export JSON
-          </Button>
+        <DialogTrigger className="inline-flex items-center justify-center gap-1 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+          <Download className="h-4 w-4" /> Export JSON
         </DialogTrigger>
         <DialogContent className="max-w-2xl max-h-[80vh]">
           <DialogHeader>
@@ -73,10 +71,8 @@ export function BuilderToolbar() {
       </Dialog>
 
       <Dialog open={importOpen} onOpenChange={setImportOpen}>
-        <DialogTrigger asChild>
-          <Button variant="outline" size="sm">
-            <Upload className="h-4 w-4 mr-1" /> Import JSON
-          </Button>
+        <DialogTrigger className="inline-flex items-center justify-center gap-1 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+          <Upload className="h-4 w-4" /> Import JSON
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>

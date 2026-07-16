@@ -6,13 +6,11 @@ const globalForPrisma = globalThis as unknown as {
 }
 
 function createPrismaClient() {
-  if (process.env.DATABASE_URL) {
-    const adapter = new PrismaPg({
-      connectionString: process.env.DATABASE_URL,
-    })
-    return new PrismaClient({ adapter })
-  }
-  return new PrismaClient()
+  return new PrismaClient({
+    adapter: new PrismaPg({
+      connectionString: process.env.DATABASE_URL || "postgresql://localhost:5432/melodify",
+    }),
+  })
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient()

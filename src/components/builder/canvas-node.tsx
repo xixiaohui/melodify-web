@@ -33,7 +33,7 @@ function NodePreview({ node }: { node: DSLNode }) {
             fontSize: `${props.fontSize || 16}px`,
             color: (props.color as string) || "#fff",
             fontWeight: (props.fontWeight as string) || "normal",
-            textAlign: (props.align as string) || "center",
+            textAlign: (props.align as React.CSSProperties["textAlign"]) || "center",
           }}
         >
           {props.field === "artist" ? "Artist Name" : "Song Title"}

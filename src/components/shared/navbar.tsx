@@ -34,21 +34,19 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {session?.user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-9 w-9 rounded-full">
-                  <Avatar className="h-9 w-9">
-                    <AvatarImage src={session.user.image || ""} alt={session.user.name || ""} />
-                    <AvatarFallback>{session.user.name?.charAt(0) || "U"}</AvatarFallback>
-                  </Avatar>
-                </Button>
+              <DropdownMenuTrigger className="relative flex h-9 w-9 items-center justify-center rounded-full hover:bg-accent">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage src={session.user.image || ""} alt={session.user.name || ""} />
+                  <AvatarFallback>{session.user.name?.charAt(0) || "U"}</AvatarFallback>
+                </Avatar>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                  <Link href="/marketplace/me">My Themes</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/marketplace/publish">Publish Theme</Link>
-                </DropdownMenuItem>
+                <Link href="/marketplace/me">
+                  <DropdownMenuItem>My Themes</DropdownMenuItem>
+                </Link>
+                <Link href="/marketplace/publish">
+                  <DropdownMenuItem>Publish Theme</DropdownMenuItem>
+                </Link>
                 <DropdownMenuItem onClick={() => signOut()}>
                   Sign Out
                 </DropdownMenuItem>

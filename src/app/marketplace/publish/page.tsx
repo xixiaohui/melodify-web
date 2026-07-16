@@ -117,7 +117,7 @@ export default function PublishPage() {
         </TabsContent>
       </Tabs>
 
-      {schema && <DSLPreview schema={schema} />}
+      {schema != null ? <DSLPreview schema={schema as Record<string, unknown>} /> : null}
 
       {error && <p className="text-sm text-destructive mt-4">{error}</p>}
 
@@ -138,7 +138,7 @@ export default function PublishPage() {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
               <Label>Category</Label>
-              <Select value={category} onValueChange={setCategory}>
+              <Select value={category} onValueChange={(v) => setCategory(v || "MINIMAL")}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="MINIMAL">Minimal</SelectItem>

@@ -26,15 +26,28 @@ export default function MarketplacePage() {
   const [search, setSearch] = useState("")
 
   useEffect(() => {
+    const controller = new AbortController()
     setLoading(true)
     const params = new URLSearchParams()
     if (category !== "ALL") params.set("category", category)
     params.set("sort", sort)
     if (search) params.set("q", search)
-    fetch(`/api/themes?${params}`)
-      .then((r) => r.json())
+
+    fetch(`/api/themes?${params}`, { signal: controller.signal })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json()
+      })
       .then((data) => setThemes(data.themes || []))
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          console.error("Failed to fetch themes:", err)
+          setThemes([])
+        }
+      })
       .finally(() => setLoading(false))
+
+    return () => controller.abort()
   }, [category, sort, search])
 
   return (

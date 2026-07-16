@@ -32,9 +32,19 @@ export default function MyThemesPage() {
       return
     }
     if (status === "authenticated") {
-      fetch("/api/me/themes")
-        .then((r) => r.json())
+      const controller = new AbortController()
+      fetch("/api/me/themes", { signal: controller.signal })
+        .then(async (r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`)
+          return r.json()
+        })
         .then((data) => setThemes(data.themes || []))
+        .catch((err) => {
+          if (err.name !== "AbortError") {
+            console.error("Failed to fetch themes:", err)
+          }
+        })
+      return () => controller.abort()
     }
   }, [status, router])
 

@@ -28,10 +28,20 @@ export default function ThemeDetailPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch(`/api/themes/${id}`)
-      .then((r) => r.json())
+    const controller = new AbortController()
+    fetch(`/api/themes/${id}`, { signal: controller.signal })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json()
+      })
       .then(setTheme)
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          console.error("Failed to fetch theme:", err)
+        }
+      })
       .finally(() => setLoading(false))
+    return () => controller.abort()
   }, [id])
 
   if (loading) return <div className="container mx-auto px-4 py-8">Loading...</div>
